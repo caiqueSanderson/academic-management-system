@@ -32,7 +32,7 @@ public class StudentControllerTest {
     @Test
     void shouldCreateStudent() throws Exception {
         Student student = new Student();
-        student.setId(1L);
+        student.setId("1L");
         student.setName("Maria");
 
         Mockito.when(studentService.create(Mockito.any())).thenReturn(student);
@@ -47,7 +47,7 @@ public class StudentControllerTest {
     @Test
     void shouldReturnAllStudents() throws Exception {
         Student student = new Student();
-        student.setId(1L);
+        student.setId("1L");
         student.setName("Maria");
 
         Mockito.when(studentService.listAll()).thenReturn(List.of(student));
