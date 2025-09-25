@@ -28,22 +28,22 @@ public class StudentController {
     }
 
     @PostMapping("/{studentId}/register/{courseId}")
-    public ResponseEntity<Registration> registerCourse(@PathVariable Long studentId, @PathVariable Long courseId){
+    public ResponseEntity<Registration> registerCourse(@PathVariable String studentId, @PathVariable String courseId){
         return ResponseEntity.ok(studentService.register(studentId, courseId));
     }
 
     @PostMapping("/registration/{registrationId}/grade")
-    public ResponseEntity<Registration> assignGrade(@PathVariable Long registrationId, @RequestParam Double grade){
+    public ResponseEntity<Registration> assignGrade(@PathVariable String registrationId, @RequestParam Double grade){
         return ResponseEntity.ok(studentService.assignGrade(registrationId, grade));
     }
 
     @GetMapping("/approved/{courseId}")
-    public ResponseEntity<List<Student>> approved(@PathVariable Long courseId){
+    public ResponseEntity<List<Student>> approved(@PathVariable String courseId){
         return ResponseEntity.ok(studentService.approvedInCourse(courseId));
     }
 
     @GetMapping("/reproved/{courseId}")
-    public ResponseEntity<List<Student>> reproved(@PathVariable Long courseId){
+    public ResponseEntity<List<Student>> reproved(@PathVariable String courseId){
         return ResponseEntity.ok(studentService.reprovedInCourse(courseId));
     }
 }

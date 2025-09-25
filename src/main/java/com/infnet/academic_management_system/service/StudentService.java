@@ -34,7 +34,7 @@ public class StudentService {
 
 
     @Transactional
-    public Registration register(Long studentId, Long disciplineId) {
+    public Registration register(String studentId, String disciplineId) {
         Student student = studentRepository.findById(studentId).orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
         Course course = courseRepository.findById(disciplineId).orElseThrow(() -> new RuntimeException("Disciplina não encontrada"));
         Registration registration =  Registration.builder().student(student).course(course).grade(null).build();
@@ -43,14 +43,14 @@ public class StudentService {
 
 
     @Transactional
-    public Registration assignGrade(Long registrationId, Double grade) {
+    public Registration assignGrade(String registrationId, Double grade) {
         Registration m = registrationsRepository.findById(registrationId).orElseThrow(() -> new RuntimeException("Matrícula não encontrada"));
         m.setGrade(grade);
         return registrationsRepository.save(m);
     }
 
 
-    public List<Student> approvedInCourse(Long courseId) {
+    public List<Student> approvedInCourse(String courseId) {
         Course d = courseRepository.findById(courseId)
                 .orElseThrow(() -> new RuntimeException("Disciplina não encontrada"));
 
@@ -60,7 +60,7 @@ public class StudentService {
                 .toList();
     }
 
-    public List<Student> reprovedInCourse(Long courseId) {
+    public List<Student> reprovedInCourse(String courseId) {
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new RuntimeException("Disciplina não encontrada"));
 

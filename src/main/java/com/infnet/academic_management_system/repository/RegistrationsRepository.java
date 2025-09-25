@@ -2,14 +2,13 @@ package com.infnet.academic_management_system.repository;
 
 import com.infnet.academic_management_system.model.Course;
 import com.infnet.academic_management_system.model.Registration;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
-import java.util.Arrays;
 import java.util.List;
 
-public interface RegistrationsRepository extends JpaRepository<Registration, Long> {
+public interface RegistrationsRepository extends MongoRepository<Registration, String> {
     List<Registration> findByCourse(Course course);
-    List<Registration> findByCourseIdAndGradeGreaterThanEqual(Long courseId, Double grade);
-    List<Registration> findByCourseIdAndGradeLessThan(Long courseId, Double grade);
-    boolean existsByStudentIdAndCourseId(Long studentId, Long courseId);
+    List<Registration> findByCourseIdAndGradeGreaterThanEqual(String courseId, Double grade);
+    List<Registration> findByCourseIdAndGradeLessThan(String courseId, Double grade);
+    boolean existsByStudentIdAndCourseId(String studentId, String courseId);
 }

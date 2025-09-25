@@ -2,24 +2,17 @@ package com.infnet.academic_management_system.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 @Data
-@Entity
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Document(collection = "registrations")
 public class Registration {
-
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-
-    @ManyToOne(optional = false)
+    private String id;
     private Student student;
-
-    @ManyToOne(optional = false)
     private Course course;
-
     private Double grade;
 }
