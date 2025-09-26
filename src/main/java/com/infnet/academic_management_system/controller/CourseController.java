@@ -28,7 +28,7 @@ public class CourseController {
     }
 
     @PostMapping("/{courseId}/allocate/{studentId}")
-    public ResponseEntity<Registration> allocateStudent(@PathVariable Long courseId, @PathVariable Long studentId){
+    public ResponseEntity<Registration> allocateStudent(@PathVariable String courseId, @PathVariable String studentId){
         return ResponseEntity.ok(courseService.allocateStudentToCourse(courseId, studentId));
     }
 }
