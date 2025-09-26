@@ -37,7 +37,7 @@ public class CourseService {
         return courseRepository.findByCode(code);
     }
 
-    public Registration allocateStudentToCourse(Long courseId, Long studentId) {
+    public Registration allocateStudentToCourse(String courseId, String studentId) {
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new RuntimeException("Disciplina não encontrada"));
 

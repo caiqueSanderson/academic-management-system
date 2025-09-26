@@ -22,6 +22,11 @@ public class JwtFilter extends OncePerRequestFilter {
     @Autowired
     private TeacherService teacherService;
 
+    public JwtFilter(JwtUtil jwtUtil, TeacherService teacherService) {
+        this.jwtUtil = jwtUtil;
+        this.teacherService = teacherService;
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,

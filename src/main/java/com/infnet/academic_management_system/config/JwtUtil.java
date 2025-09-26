@@ -11,7 +11,15 @@ import java.util.Date;
 @Component
 public class JwtUtil {
     private final Key secretKey = Keys.secretKeyFor(SignatureAlgorithm.HS256);
-    private final long expiration = 1000 * 60 * 60; // 1 hora
+    private final long expiration;
+
+    public JwtUtil() {
+        this.expiration = 1000 * 60 * 60;
+    }
+
+    public JwtUtil(long expiration) {
+        this.expiration = expiration;
+    }
 
     public String generateToken(String username) {
         return Jwts.builder()
