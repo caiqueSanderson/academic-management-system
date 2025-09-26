@@ -3,14 +3,18 @@ package com.infnet.academic_management_system.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.infnet.academic_management_system.config.JwtUtil;
 import com.infnet.academic_management_system.model.Student;
 import com.infnet.academic_management_system.service.StudentService;
+import com.infnet.academic_management_system.service.TeacherService;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
@@ -19,15 +23,21 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(StudentController.class)
+@AutoConfigureMockMvc(addFilters = false)
 public class StudentControllerTest {
     @Autowired
     private MockMvc mockMvc;
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @MockBean
     private StudentService studentService;
+    @MockBean
+    private TeacherService teacherService;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+    @MockBean
+    private JwtUtil jwtUtil;
+
 
     @Test
     void shouldCreateStudent() throws Exception {
